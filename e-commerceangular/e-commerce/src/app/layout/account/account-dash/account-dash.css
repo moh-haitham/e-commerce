@@ -1,0 +1,32 @@
+.account-container { padding: 80px 5%; }
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.dashboard-card {
+  background: var(--bg-white);
+  padding: 50px 30px;
+  text-align: center;
+  border-radius: 2px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+}
+
+.card-icon { font-size: 35px; color: var(--gold-accent); margin-bottom: 20px; }
+
+.dashboard-card h3 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  margin-bottom: 12px;
+}

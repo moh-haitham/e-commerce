@@ -1,0 +1,107 @@
+<div class="reports-container">
+  <div class="reports-header">
+    <div class="welcome-text">
+      <h1>Sales Intelligence</h1>
+      <p>Analyze your store's performance at a glance</p>
+    </div>
+    <div class="filter-bar">
+      <div class="date-input">
+        <span>From</span>
+        <input type="date" [(ngModel)]="startDate">
+      </div>
+      <div class="date-input">
+        <span>To</span>
+        <input type="date" [(ngModel)]="endDate">
+      </div>
+      <button class="generate-btn" (click)="loadReport()">
+        <i class="fas" [class.fa-spinner]="isLoading" [class.fa-spin]="isLoading" [class.fa-magic]="!isLoading"></i> 
+        Update View
+      </button>
+    </div>
+  </div>
+
+  <div class="metrics-grid">
+    <div class="metric-card gold-border">
+      <div class="metric-info">
+        <label>Gross Revenue</label>
+        <h2>{{ overallStats.totalRevenue | currency }}</h2>
+      </div>
+      <div class="metric-icon"><i class="fas fa-chart-line"></i></div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-info">
+        <label>Total Orders</label>
+        <h2>{{ overallStats.totalOrdersCount | number }}</h2>
+      </div>
+      <div class="metric-icon"><i class="fas fa-shopping-bag"></i></div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-info">
+        <label>Units Sold</label>
+        <h2>{{ overallStats.totalQuantitySold | number }}</h2>
+      </div>
+      <div class="metric-icon"><i class="fas fa-box-open"></i></div>
+    </div>
+  </div>
+
+  <div class="main-reports-grid">
+    <div class="chart-card">
+      <div class="card-title">
+        <h3>Revenue Timeline</h3>
+        <select><option>Monthly</option></select>
+      </div>
+      <div class="visual-placeholder">
+        <div class="bar-chart-mockup" *ngIf="monthlySales && monthlySales.length > 0; else noTimeline">
+          <div 
+            *ngFor="let month of monthlySales; let last = last" 
+            [class.bar]="true" 
+            [class.highlight]="last" 
+            [style.height.%]="getBarHeight(month.revenue)"
+            [title]="month.revenue | currency"
+          >
+            <span class="month-label">{{ getMonthName(month._id.month) }}</span>
+          </div>
+        </div>
+        <ng-template #noTimeline>
+          <div class="no-timeline-data">No monthly sales data to visualize</div>
+        </ng-template>
+      </div>
+    </div>
+
+    <div class="list-card">
+      <div class="card-title"><h3>Top Products</h3></div>
+      <div *ngIf="topProducts && topProducts.length > 0; else noProducts">
+        <div class="product-item" *ngFor="let prod of topProducts">
+          <div class="p-img">{{ prod.name ? (prod.name.substring(0, 2) | uppercase) : '' }}</div>
+          <div class="p-details">
+            <span>{{ prod.name }}</span>
+            <small>{{ prod.totalSold }} Units Sold</small>
+          </div>
+          <div class="p-price">{{ prod.totalRevenue | currency }}</div>
+        </div>
+      </div>
+      <ng-template #noProducts>
+        <div class="no-records-msg">No units sold in this period</div>
+      </ng-template>
+    </div>
+
+    <div class="list-card">
+      <div class="card-title"><h3>VIP Customers</h3></div>
+      <div *ngIf="topCustomers && topCustomers.length > 0; else noCustomers">
+        <div class="customer-row" *ngFor="let cust of topCustomers">
+          <div class="c-avatar">{{ getInitials(cust.name) }}</div>
+          <div class="c-info">
+            <span>{{ cust.name }}</span>
+            <small>{{ cust.totalOrders }} Orders</small>
+          </div>
+          <div class="c-total">{{ cust.totalSpent | currency }}</div>
+        </div>
+      </div>
+      <ng-template #noCustomers>
+        <div class="no-records-msg">No customer transactions recorded</div>
+      </ng-template>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,55 @@
+<div class="orders-container">
+  <div class="table-header">
+    <h2>Recent Orders</h2>
+    <button class="more-btn"><i class="fas fa-ellipsis-h"></i></button>
+  </div>
+
+  <table class="modern-table">
+    <thead>
+      <tr>
+        <th>Order ID</th>
+        <th>Customer</th>
+        <th>Order Date</th>
+        <th>Order Status</th>
+        <th class="text-right">Total Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (order of orders; track order._id) {
+        <tr>
+          <td class="id-cell">#{{ order._id.substring(order._id.length - 8).toUpperCase() }}</td>
+          <td class="user-cell">
+            <div class="avatar-circle">
+              {{ order.userId?.name ? order.userId.name.substring(0, 2).toUpperCase() : 'G' }}
+            </div>
+            <div style="display: flex; flex-direction: column;">
+              <span class="user-name">{{ order.userId?.name || 'Guest User' }}</span>
+              <span style="font-size: 11px; color: #777;">{{ order.userId?.email || 'N/A' }}</span>
+            </div>
+          </td>
+          <td class="date-cell">{{ (order.orderedAt || order.createdAt) | date:'mediumDate' }}</td>
+          <td>
+            <select 
+              class="status-select" 
+              #statusSelect
+              [value]="order.status"
+              (change)="updateStatus(order, statusSelect.value)"
+            >
+              <option *ngFor="let s of allowedStatuses" [value]="s">
+                {{ s | uppercase }}
+              </option>
+            </select>
+          </td>
+          <td class="amount-cell">{{ order.totalprice | currency:'USD' }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5" class="empty-state">
+            <i class="fas fa-box-open"></i>
+            <p>No customer orders registered yet.</p>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

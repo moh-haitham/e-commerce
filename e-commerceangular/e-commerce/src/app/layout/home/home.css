@@ -1,0 +1,497 @@
+/* ==========================================================================
+   1. GLOBAL VARIABLES & RESET
+   ========================================================================== */
+:root {
+  --black: #000000;
+  --white: #ffffff;
+  --gold: #c5a059;
+  --light-gray: #f9f9f9;
+  --serif: 'Playfair Display', serif;
+  --sans: 'Inter', sans-serif;
+  --container-width: 1400px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--sans);
+  line-height: 1.6;
+  color: var(--black);
+  overflow-x: hidden;
+  background-color: var(--white);
+}
+
+/* ==========================================================================
+   2. LAYOUT COMPONENTS & HEADERS
+   ========================================================================== */
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.section-spacer {
+  padding: 100px 0;
+}
+
+.bg-light {
+  background-color: var(--light-gray);
+}
+
+.section-header {
+  margin-bottom: 60px;
+  text-align: left;
+}
+
+.section-header.text-center {
+  text-align: center;
+}
+
+.title-serif {
+  font-family: var(--serif);
+  font-size: 38px;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #777;
+  letter-spacing: 1px;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.padding-y {
+  padding: 40px 0;
+}
+
+/* ==========================================================================
+   3. DYNAMIC HERO PROMO SLIDER (FADE EFFECT)
+   ========================================================================== */
+.promo-slider-container {
+  position: relative;
+  width: 100%;
+  height: 90vh;
+  overflow: hidden;
+  background-color: var(--black);
+}
+
+.promo-slider {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* السلايد نفسه - مخفي تماماً بشكل افتراضي */
+.slide-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), visibility 1.2s;
+  display: flex;
+  align-items: center;
+  z-index: 1;
+}
+
+/* السلايد النشط يظهر بنعومة */
+.slide-item.active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+.slide-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 1;
+}
+
+.slide-content {
+  position: relative;
+  z-index: 2;
+  padding-left: 10%;
+  color: var(--white);
+  transform: translateY(25px);
+  transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.slide-item.active .slide-content {
+  transform: translateY(0);
+}
+
+.slide-tag {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.slide-title {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  line-height: 1.1;
+  margin-bottom: 40px;
+  font-weight: 400;
+}
+
+/* أزرار الأكشن داخل السلايدر */
+.slide-actions {
+  display: flex;
+  align-items: center;
+}
+
+.btn-luxury {
+  display: inline-block;
+  padding: 15px 40px;
+  background: var(--white);
+  color: var(--black);
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-right: 25px;
+  border: 1px solid var(--white);
+  transition: all 0.3s ease;
+}
+
+.btn-luxury:hover {
+  background: transparent;
+  color: var(--white);
+}
+
+.btn-text {
+  color: var(--white);
+  text-decoration: none;
+  border-bottom: 1px solid var(--white);
+  font-size: 11px;
+  letter-spacing: 2px;
+  padding-bottom: 5px;
+  transition: opacity 0.3s ease;
+}
+
+.btn-text:hover {
+  opacity: 0.7;
+}
+
+/* أسهم التنقل للـ Hero Slider */
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 10;
+  transition: color 0.3s ease, transform 0.3s ease;
+  padding: 1rem;
+}
+
+.slider-arrow:hover {
+  color: var(--white);
+}
+
+.prev-slide { left: 2rem; }
+.next-slide { right: 2rem; }
+
+/* نقاط التحكم السفلية للـ Hero Slider */
+.slider-dots {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--white);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.hero-dot.active {
+  background-color: var(--white);
+  width: 24px;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   4. MINIMALIST TEXT CATEGORIES (EDITORIAL FORM)
+   ========================================================================== */
+.categories-text-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.luxe-cat-button {
+  border: 1px solid #e0e0e0;
+  padding: 35px 25px;
+  text-align: center;
+  cursor: pointer;
+  background-color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.luxe-cat-button:hover {
+  border-color: var(--black);
+  background-color: var(--black);
+}
+
+.cat-title-text {
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  color: var(--black);
+  transition: color 0.3s ease;
+}
+
+.cat-arrow {
+  font-size: 14px;
+  color: #888;
+  transition: all 0.3s ease;
+}
+
+.luxe-cat-button:hover .cat-title-text,
+.luxe-cat-button:hover .cat-arrow {
+  color: var(--white);
+  transform: translateX(6px);
+}
+
+/* ==========================================================================
+   5. NEW ARRIVALS GRID
+   ========================================================================== */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+/* ==========================================================================
+   6. TOP 5 PRODUCTS GRID (5-COLUMNS)
+   ========================================================================== */
+.top-five-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+.top-item {
+  position: relative;
+  cursor: pointer;
+}
+
+.top-rank {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  background: var(--black);
+  color: var(--white);
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  z-index: 5;
+  letter-spacing: 0.5px;
+}
+
+.top-img {
+  height: 380px;
+  overflow: hidden;
+  margin-bottom: 15px;
+  background: var(--light-gray);
+}
+
+.top-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.top-item:hover .top-img img {
+  transform: scale(1.06);
+}
+
+.top-meta h5 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+  font-weight: 600;
+  color: var(--black);
+}
+
+.top-meta span {
+  font-size: 11px;
+  color: #777;
+}
+
+/* ==========================================================================
+   7. TESTIMONIALS SLIDER (WITH CONTROLS & DOTS)
+   ========================================================================== */
+.testimonial-section {
+  padding: 100px 0;
+  background: #fcfcfc;
+  border-top: 1px solid #f0f0f0;
+  text-align: center;
+}
+
+.testi-wrapper-rel {
+  position: relative;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 0 50px;
+}
+
+.testi-container {
+  min-height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.testi-slide {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  width: 100%;
+}
+
+.testi-slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.testi-slide p {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-style: italic;
+  color: #222;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.testi-slide cite {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #999;
+  font-style: normal;
+  display: block;
+}
+
+/* أزرار التحكم لآراء العملاء */
+.testi-ctrl {
+  position: absolute;
+  top: 40%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  font-size: 1.1rem;
+  color: #aaa;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  padding: 10px;
+  z-index: 5;
+}
+
+.testi-ctrl:hover {
+  color: var(--black);
+}
+
+.testi-ctrl.prev { left: 0; }
+.testi-ctrl.next { right: 0; }
+
+/* نقاط التحكم السفلية للـ Testimonials */
+.testi-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 30px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  background-color: #ddd;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dot.active {
+  background-color: var(--black);
+  transform: scale(1.3);
+}
+
+/* ==========================================================================
+   8. GLOBAL ANIMATIONS & RESPONSIVE DESIGN
+   ========================================================================== */
+.fade-in {
+  animation: fadeInLayout 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes fadeInLayout {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* الـ Responsive لشاشات التابلت والموبايل */
+@media (max-width: 1200px) {
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+  .top-five-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 992px) {
+  .container { padding: 0 24px; }
+  .section-spacer { padding: 70px 0; }
+  .slide-title { font-size: 3.5rem; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .top-five-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 576px) {
+  .slide-content { padding-left: 5%; }
+  .slide-title { font-size: 2.5rem; }
+  .slide-actions { flex-direction: column; align-items: flex-start; gap: 15px; }
+  .product-grid { grid-template-columns: 1fr; }
+  .top-five-grid { grid-template-columns: 1fr; }
+  .top-img { height: 420px; }
+  .testi-slide p { font-size: 17px; }
+}

@@ -1,0 +1,101 @@
+<div class="cart-wrapper fade-in">
+  <header class="cart-minimal-header">
+    <h1 class="brand-name">MODERNLUXE</h1>
+    <p>YOUR SHOPPING BAG ({{ cartItemss?.length || 0 }})</p>
+  </header>
+
+  <main class="cart-layout">
+    <section
+      class="items-section"
+      *ngIf="cartItemss && cartItemss.length > 0; else emptyCart"
+    >
+      <div class="cart-item-row" *ngFor="let item of cartItemss">
+        <div class="item-visual">
+          <img
+            *ngIf="item.productId?.images"
+            [src]="staticURL + item.productId.images[0]"
+            [alt]="item.productId?.name"
+          />
+        </div>
+
+        <div class="item-info">
+          <div class="info-header">
+            <h2 class="product-title">{{ item.productId?.name }}</h2>
+            <span class="price">{{ item.price | currency }}</span>
+          </div>
+
+          <p class="product-meta" *ngIf="item.productId?._id">
+            Ref: {{ item.productId._id.slice(-7) }} | Standard Luxury Edition
+          </p>
+
+          <div class="item-footer">
+            <div class="quantity-control">
+              <span class="qty-label">Quantity:</span>
+              <div class="qty-actions">
+                <button
+                  *ngIf="item.productId?._id"
+                  (click)="updateQty(item.productId._id, item.quantity - 1)"
+                  [disabled]="item.quantity <= 1"
+                >
+                  -
+                </button>
+                <span class="qty-val">{{ item.quantity }}</span>
+                <button
+                  *ngIf="item.productId?._id"
+                  (click)="updateQty(item.productId._id, item.quantity + 1)"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+            <button
+              *ngIf="item.productId?._id"
+              class="remove-link"
+              (click)="removeItem(item.productId._id)"
+            >
+              REMOVE
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <ng-template #emptyCart>
+      <section class="items-section empty-state">
+        <p>Your shopping bag is currently empty.</p>
+        <button routerLink="/productlist" class="continue-btn">
+          CONTINUE SHOPPING
+        </button>
+      </section>
+    </ng-template>
+
+    <aside
+      class="summary-section"
+      *ngIf="cartDetails && cartDetails.cartItems && cartDetails.cartItems.length > 0"
+    >
+      <div class="summary-box">
+        <h3>ORDER SUMMARY</h3>
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <span>{{ cartDetails.totalPrice | currency }}</span>
+        </div>
+        <div class="summary-line">
+          <span>Shipping</span>
+          <span class="complimentary">COMPLIMENTARY</span>
+        </div>
+        <div class="summary-line total-line">
+          <span>Total</span>
+          <span>{{ cartDetails?.totalPrice | currency }}</span>
+        </div>
+
+        <button class="checkout-btn" (click)="proceedToCheckout()">
+          CHECKOUT SECURELY
+        </button>
+
+        <div class="payment-icons">
+          <span>VISA</span> | <span>MASTERCARD</span> | <span>AMEX</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>

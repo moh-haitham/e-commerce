@@ -1,0 +1,145 @@
+<main class="home-layout fade-in">
+
+  <section class="promo-slider-container">
+    <button class="slider-arrow prev-slide" (click)="prevSlide()" aria-label="Previous Slide">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <div class="promo-slider">
+      @for (slide of slides; track slide.title; let i = $index) {
+        <div
+          class="slide-item"
+          [class.active]="i === currentSlide"
+          [style.backgroundImage]="'url(' + slide.image + ')'"
+        >
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <span class="slide-tag">{{ slide.tag }}</span>
+            <h1 class="slide-title">{{ slide.title }}</h1>
+            <div class="slide-actions">
+              <a routerLink="/productlist" class="btn-luxury">Shop Collection</a>
+              <a routerLink="/productlist" class="btn-text">View Lookbook</a>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <button class="slider-arrow next-slide" (click)="nextSlide()" aria-label="Next Slide">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <div class="slider-dots">
+      @for (slide of slides; track slide.title; let i = $index) {
+        <span
+          class="hero-dot"
+          [class.active]="i === currentSlide"
+          (click)="currentSlide = i"
+        ></span>
+      }
+    </div>
+  </section>
+
+  <section class="section-spacer">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2 class="title-serif">Shop by Collections</h2>
+        <p class="subtitle">Architectural silhouettes curated for the modern wardrobe.</p>
+      </div>
+<div class="categories-text-grid">
+  @for (cat of categoriesList; track cat._id) {
+    <div class="luxe-cat-button"
+         [routerLink]="['/productlist']"
+         [queryParams]="{ category: cat._id }">
+
+      <span class="cat-title-text">{{ cat.title | uppercase }}</span>
+      <i class="fa-solid fa-arrow-right-long cat-arrow"></i>
+    </div>
+  }
+</div>
+    </div>
+  </section>
+
+  <section class="section-spacer bg-light">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="title-serif">New Arrivals</h2>
+        <p class="subtitle">Fresh releases directly from our design studio.</p>
+      </div>
+
+      @if (newArrivalsProducts && newArrivalsProducts.length > 0) {
+        <div class="product-grid">
+          @for (product of newArrivalsProducts; track product._id) {
+            <app-product [myProduct]="product"></app-product>
+          }
+        </div>
+      } @else {
+        <div class="text-center padding-y">
+          <p class="subtitle">Loading exceptional pieces...</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="section-spacer">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="title-serif">Top 5 This Week</h2>
+        <p class="subtitle">The most coveted investments of the season.</p>
+      </div>
+
+      @if (topFiveProducts && topFiveProducts.length > 0) {
+        <div class="top-five-grid">
+          @for (product of topFiveProducts; track product._id; let i = $index) {
+            <div class="top-item" [routerLink]="['/product', product?.slug]">
+              <div class="top-rank">0{{ i + 1 }}</div>
+              <div class="top-img">
+                <img [src]="staticURL + (product?.images?.[0] || '')" [alt]="product?.name">
+              </div>
+              <div class="top-meta">
+                <h5>{{ product?.name }}</h5>
+                <span>{{ product?.price | currency }}</span>
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="text-center padding-y">
+          <p class="subtitle">Curating this week's top investments...</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="testimonial-section">
+    <div class="container testi-wrapper-rel">
+      <button class="testi-ctrl prev" (click)="prevTesti()" aria-label="Previous Testimonial">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+
+      <div class="testi-container">
+        @if (testimonials && testimonials[currentTesti]) {
+          <div class="testi-slide active">
+            <p>"{{ testimonials[currentTesti].quote }}"</p>
+            <cite>— {{ testimonials[currentTesti].author }}</cite>
+          </div>
+        }
+      </div>
+
+      <button class="testi-ctrl next" (click)="nextTesti()" aria-label="Next Testimonial">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+
+      <div class="testi-dots">
+        @for (t of testimonials; track t; let i = $index) {
+          <span
+            class="dot"
+            [class.active]="i === currentTesti"
+            (click)="setTesti(i)"
+          ></span>
+        }
+      </div>
+    </div>
+  </section>
+
+</main>

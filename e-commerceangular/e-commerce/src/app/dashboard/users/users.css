@@ -1,0 +1,236 @@
+/* users.css - Zara / Fear of God Luxury Brand Aesthetics */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+.user-management-wrapper {
+  padding: 40px;
+  background-color: #faf9f6; /* Warm luxury white */
+  min-height: 100vh;
+  font-family: 'Outfit', sans-serif;
+  color: #111;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Typography */
+.section-header {
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding-bottom: 16px;
+}
+
+.section-header h2 {
+  font-size: 18px;
+  font-weight: 500;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+
+.section-header p {
+  color: #777;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  margin-top: 8px;
+  text-transform: uppercase;
+}
+
+/* User Card Wrapper */
+.user-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 0px; /* Sharp clean edges */
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+/* Stark Minimalist Table */
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.user-table th {
+  padding: 18px 20px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  border-bottom: 2px solid #000000;
+}
+
+.user-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  font-size: 13px;
+  color: #333;
+  vertical-align: middle;
+}
+
+.user-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.user-table tbody tr:hover {
+  background-color: #fafafa;
+}
+
+/* User Info Layout */
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.user-avatar {
+  width: 38px;
+  height: 38px;
+  background: #000000;
+  color: #ffffff;
+  border-radius: 0%; /* Sharp luxury square */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+.user-name {
+  font-weight: 500;
+  color: #000000;
+  font-size: 14px;
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: #666;
+}
+
+.contact-details span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contact-details i {
+  font-size: 11px;
+  color: #aaa;
+}
+
+/* Custom Styled Select */
+.role-select {
+  padding: 10px 16px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 0px;
+  background: #ffffff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.role-select:focus {
+  border-color: #000;
+}
+
+/* Status Badges */
+.status-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+  border: 1px solid rgba(225, 29, 72, 0.2);
+  background: rgba(225, 29, 72, 0.05);
+  color: #e11d48;
+}
+
+.status-badge.active {
+  border-color: rgba(16, 185, 129, 0.2);
+  background: rgba(16, 185, 129, 0.05);
+  color: #10b981;
+}
+
+/* Actions cell */
+.actions-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.action-btn {
+  background: none;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 10px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.action-btn.toggle {
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.3);
+  background: rgba(251, 191, 36, 0.03);
+}
+
+.action-btn.toggle:hover {
+  background: #fbbf24;
+  color: #fff;
+  border-color: #fbbf24;
+}
+
+/* Active green button toggle state */
+.action-btn.toggle.active-btn {
+  color: #10b981;
+  border-color: rgba(16, 185, 129, 0.3);
+  background: rgba(16, 185, 129, 0.03);
+}
+
+.action-btn.toggle.active-btn:hover {
+  background: #10b981;
+  color: #fff;
+  border-color: #10b981;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 0 !important;
+  color: #888;
+}
+
+.empty-state i {
+  font-size: 32px;
+  color: #ccc;
+  margin-bottom: 12px;
+}
+
+.empty-state p {
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}

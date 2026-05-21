@@ -1,0 +1,62 @@
+<header class="main-nav">
+  <div class="nav-wrapper">
+    <div class="nav-left">
+      <a routerLink="home" routerLinkActive="active">Home</a>
+      <a routerLink="productlist" routerLinkActive="active">Shop</a>
+      <a routerLink="sub-category" routerLinkActive="active">Collections</a>
+    </div>
+
+    <div class="nav-brand">MODERNLUXE</div>
+<div class="nav-right">
+  <button class="nav-icon-btn" (click)="toggleSearch()">
+    <i class="fa-solid fa-magnifying-glass"></i>
+  </button>
+
+  <ng-container *ngIf="isLoggedIn">
+    <button routerLink="order" routerLinkActive="active" class="nav-btn">
+      My Orders
+    </button>
+    <button routerLink="account" routerLinkActive="active" class="nav-btn">
+      Account
+    </button>
+    <button (click)="logout()" class="nav-btn logout-btn" style="color: #ff4d4d;">
+      Logout
+    </button>
+  </ng-container>
+
+  <button *ngIf="!isLoggedIn" routerLink="signup" routerLinkActive="active" class="nav-btn">
+    Signup
+  </button>
+
+  <button routerLink="cart" routerLinkActive="active" class="nav-btn">
+    Bag ({{ cartCount }})
+  </button>
+</div>
+  </div>
+
+  <div class="search-overlay" [class.open]="isSearchOpen">
+    <div class="search-container">
+      <div class="search-input-wrapper">
+        <i class="fa-solid fa-magnifying-glass search-inner-icon"></i>
+        <input
+          #searchInput
+          type="text"
+          placeholder="Search for styles, collections, or brands..."
+          class="luxe-search-input"
+          (keyup.enter)="onSearch(searchInput.value)"
+        />
+      </div>
+
+      <div class="search-filters">
+        <button class="filter-chip">SIZE</button>
+        <button class="filter-chip">COLOR</button>
+        <button class="filter-chip">CATEGORY</button>
+        <button class="filter-chip">BRAND</button>
+        <button class="filter-chip">PRICE</button>
+        <button class="close-search" (click)="toggleSearch()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

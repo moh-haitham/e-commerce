@@ -1,0 +1,127 @@
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff;
+}
+
+.login-container {
+  display: flex;
+  width: 100%;
+  max-width: 1100px;
+  min-height: 70vh;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.07);
+}
+
+.login-visual {
+  flex: 1.2;
+  background: url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&q=80')
+    center/cover;
+  position: relative;
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .login-visual {
+    display: block;
+  }
+}
+
+.visual-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  padding: 40px;
+}
+
+.login-form-section {
+  flex: 1;
+  padding: 80px 60px;
+  background: #fff;
+}
+
+.form-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  letter-spacing: 4px;
+  margin-bottom: 15px;
+}
+
+.input-group {
+  margin-bottom: 30px;
+}
+.input-group label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #000;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.forgot-pass {
+  font-size: 0.7rem;
+  color: #888;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.forgot-pass:hover {
+  color: #000;
+}
+
+.input-group input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 12px 0;
+  outline: none;
+  font-size: 0.95rem;
+  transition: 0.3s;
+}
+
+.input-group input:focus {
+  border-color: #d4af37;
+}
+
+.btn-login-primary {
+  width: 100%;
+  background: #000;
+  color: #fff;
+  border: 1px solid #000;
+  padding: 20px;
+  letter-spacing: 4px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: 0.4s ease;
+}
+
+.btn-login-primary:hover {
+  background: transparent;
+  color: #000;
+}
+
+.signup-link {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 0.85rem;
+  color: #999;
+}
+.signup-link a {
+  color: #000;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid #000;
+}

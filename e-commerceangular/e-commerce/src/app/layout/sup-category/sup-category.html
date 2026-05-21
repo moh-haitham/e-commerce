@@ -1,0 +1,22 @@
+<section class="subcategory-container">
+  <div class="page-header">
+    <span class="breadcrumb-trail">Collections / {{ categoryTitle }}</span>
+    <h1 class="page-main-title">{{ categoryTitle }}</h1>
+    <p class="page-subtitle">Curated selection of premium {{ categoryTitle | lowercase }}.</p>
+  </div>
+
+  <div class="categories-text-grid">
+    @for (sub of subCategories; track sub._id) {
+      <div class="luxe-cat-button"
+           [routerLink]="['/productlist']"
+           [queryParams]="{ subcategory: sub._id }">
+        <span class="cat-title-text">{{ sub.title | uppercase }}</span>
+        <i class="fa-solid fa-arrow-right-long cat-arrow"></i>
+      </div>
+    } @empty {
+      <div class="text-center padding-y">
+        <p class="subtitle">Exploring new arrivals for this collection...</p>
+      </div>
+    }
+  </div>
+</section>

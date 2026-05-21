@@ -1,0 +1,324 @@
+/* report.css - Zara / Fear of God Luxury Brand Aesthetics */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+.reports-container {
+  padding: 40px;
+  background-color: #faf9f6; /* Warm luxury white */
+  min-height: 100vh;
+  font-family: 'Outfit', sans-serif;
+  color: #111;
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  box-sizing: border-box;
+}
+
+.reports-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding-bottom: 20px;
+}
+
+.welcome-text h1 {
+  font-size: 24px;
+  font-weight: 500;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin: 0;
+}
+
+.welcome-text p {
+  color: #777;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  margin-top: 8px;
+  text-transform: uppercase;
+}
+
+.filter-bar {
+  display: flex;
+  background: #ffffff;
+  padding: 12px 24px;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 0px; /* Sharp corners */
+  gap: 24px;
+  align-items: center;
+}
+
+.date-input span {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #666;
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+}
+
+.date-input input {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 8px 12px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: #111;
+  background: transparent;
+  outline: none;
+  border-radius: 0px;
+}
+
+.generate-btn {
+  background: #000000;
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 0px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  transition: background-color 0.25s ease;
+}
+
+.generate-btn:hover {
+  background: #333333;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.metric-card {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 0px; /* Sharp edges */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+}
+
+.gold-border {
+  border-left: 3px solid #000000; /* Stark black highlight line */
+}
+
+.metric-info label {
+  font-size: 11px;
+  color: #666;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.metric-info h2 {
+  font-size: 24px;
+  font-weight: 500;
+  margin: 10px 0;
+  color: #000000;
+  letter-spacing: 0.5px;
+}
+
+.trend {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.trend.up {
+  color: #10b981;
+}
+
+.trend.down {
+  color: #e11d48;
+}
+
+.metric-icon {
+  font-size: 20px;
+  color: #cccccc;
+}
+
+.main-reports-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 25px;
+}
+
+.chart-card,
+.list-card {
+  background: #ffffff;
+  border-radius: 0px;
+  padding: 30px;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+}
+
+.card-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  padding-bottom: 12px;
+}
+
+.card-title h3 {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+.card-title select {
+  padding: 6px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 0px;
+  background: #ffffff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  outline: none;
+  cursor: pointer;
+}
+
+.visual-placeholder {
+  height: 200px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-top: 20px;
+  margin-bottom: 25px; /* Leave space for bottom labels */
+}
+
+.bar-chart-mockup {
+  display: flex;
+  gap: 20px;
+  align-items: flex-end;
+  height: 100%;
+  width: 100%;
+}
+
+.bar {
+  flex: 1;
+  background: #eaeae6; /* Warm grey/cream mockup bars */
+  border-radius: 0px; /* Sharp bars */
+  transition: 0.3s ease;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.bar.highlight {
+  background: #000000; /* Stark black high point */
+}
+
+.month-label {
+  position: absolute;
+  bottom: -24px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #666;
+}
+
+.no-timeline-data,
+.no-records-msg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  font-size: 12px;
+  color: #777;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 40px 0;
+  text-align: center;
+}
+
+.product-item,
+.customer-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.product-item:last-child,
+.customer-row:last-child {
+  border-bottom: none;
+}
+
+.p-img,
+.c-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 0px; /* Sharp square */
+  background: #000000;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.p-details span,
+.c-info span {
+  display: block;
+  font-weight: 500;
+  font-size: 13px;
+  color: #000000;
+}
+
+.p-details small,
+.c-info small {
+  color: #777;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.p-price,
+.c-total {
+  margin-left: auto;
+  font-weight: 600;
+  font-size: 13px;
+  color: #000000;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 1200px) {
+  .main-reports-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 992px) {
+  .reports-container {
+    padding: 20px;
+  }
+  .reports-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}

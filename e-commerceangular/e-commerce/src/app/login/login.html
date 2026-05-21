@@ -1,0 +1,80 @@
+<div class="login-wrapper fade-in">
+  <div class="login-container">
+    <div class="login-visual">
+      <div class="visual-overlay">
+        <h1 class="brand-logo-large">MODERNLUXE</h1>
+        <p>Welcome back to your curated space of elegance.</p>
+      </div>
+    </div>
+
+    <div class="login-form-section">
+      <div class="form-header">
+        <h2>SIGN IN</h2>
+        <p>Please enter your credentials to access your account.</p>
+      </div>
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="luxe-form">
+        <div class="input-group">
+          <label>Email or Mobile Number</label>
+          <input
+            type="text"
+            id="loginIdentifier"
+            name="username"
+            autocomplete="username"
+            formControlName="loginIdentifier"
+            placeholder="alex@example.com or +20..."
+            [class.is-invalid]="loginForm.get('loginIdentifier')?.touched && loginForm.get('loginIdentifier')?.invalid"
+          />
+
+          <div
+            class="error-msg"
+            *ngIf="loginForm.get('loginIdentifier')?.touched && loginForm.get('loginIdentifier')?.invalid"
+          >
+            Please enter a valid identifier.
+          </div>
+        </div>
+
+        <div class="input-group">
+          <div class="label-row">
+            <label>Password</label>
+            <a href="#" class="forgot-pass">Forgot?</a>
+          </div>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            autocomplete="current-password"
+            formControlName="password"
+            placeholder="••••••••"
+            [class.is-invalid]="loginForm.get('password')?.touched && loginForm.get('password')?.invalid"
+          />
+
+          <div
+            class="error-msg"
+            *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid"
+          >
+            Password is required.
+          </div>
+        </div>
+
+        <div class="options-row">
+          <label class="checkbox-container">
+            <input type="checkbox" />
+            <span class="custom-checkbox"></span>
+            <span class="option-text">Keep me signed in</span>
+          </label>
+        </div>
+        <button
+          type="submit"
+          [disabled]="loginForm.invalid"
+          class="btn-login-primary"
+        >
+          SIGN IN
+        </button>
+
+        <p class="signup-link">
+          New to MODERNLUXE? <a routerLink="/signup">Join Us</a>
+        </p>
+      </form>
+    </div>
+  </div>
+</div>

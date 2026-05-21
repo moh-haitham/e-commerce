@@ -1,0 +1,60 @@
+<div class="orders-container fade-in">
+  <div class="orders-header">
+    <h2 class="section-title">My Orders</h2>
+    <p class="section-subtitle">Track, manage and review your purchases</p>
+  </div>
+
+  <div *ngIf="isLoading" style="text-align: center; padding: 20px;">
+    <p>Loading your orders...</p>
+  </div>
+
+  <div *ngIf="!isLoading && orders.length === 0" style="text-align: center; padding: 40px;">
+    <h3>You haven't placed any orders yet.</h3>
+  </div>
+
+  <div class="orders-list" *ngIf="!isLoading && orders.length > 0">
+    <div class="order-card luxe-card" *ngFor="let order of orders">
+
+      <div class="order-card-header">
+        <div class="order-info">
+          <span class="label">Order ID:</span>
+          <span class="value">#{{ order._id.substring(18) | uppercase }}</span>
+          <span class="order-date">{{ order.orderedAt | date:'mediumDate' }}</span>
+        </div>
+        <div class="status-badge" [ngClass]="{
+          'status-pending': order.status === 'pending' || order.status === 'preparing',
+          'status-success': order.status === 'received' || order.status === 'shipped',
+          'status-cancelled': order.status === 'cancelled' || order.status === 'refused'
+        }">
+          {{ order.status | uppercase }}
+        </div>
+      </div>
+
+      <div class="order-body">
+        <div class="product-mini-list">
+          <div class="product-item" *ngFor="let product of order.products">
+            <span class="p-name">{{ product.name }}</span>
+            <span class="p-qty">x {{ product.quantity }}</span>
+            <span class="p-price">${{ product.price | number:'1.2-2' }}</span>
+          </div>
+        </div>
+
+        <div class="order-summary">
+          <div class="summary-item">
+            <span class="label">Delivery Address:</span>
+            <span class="value">{{ order.address }}</span>
+          </div>
+          <div class="total-amount">
+            <span class="label">Total Amount:</span>
+            <span class="total-value">${{ order.totalprice | number:'1.2-2' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-actions" *ngIf="order.status === 'pending' || order.status === 'preparing'">
+        <button class="btn-cancel-order" (click)="cancelOrder(order._id)">CANCEL ORDER</button>
+      </div>
+
+    </div>
+  </div>
+</div>

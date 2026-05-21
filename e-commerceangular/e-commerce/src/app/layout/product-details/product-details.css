@@ -1,0 +1,202 @@
+.luxe-details-wrapper {
+  max-width: 1300px;
+  margin: 6rem auto;
+  padding: 0 2rem;
+  font-family: 'Montserrat', sans-serif;
+  color: #1a1a1a;
+}
+
+/* تخطيط الصفحة الرئيسي قطعتين متساويتين */
+.product-core-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+/* معرض الصور */
+.main-display-box {
+  width: 100%;
+  background-color: #f9f9f9;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.hero-image {
+  width: 100%;
+  height: 700px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.thumbnails-track {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.thumb-item {
+  cursor: pointer;
+  background-color: #f9f9f9;
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.thumb-item img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+}
+
+.thumb-item.selected {
+  border-color: #1a1a1a;
+  opacity: 0.7;
+}
+
+/* عمود التفاصيل */
+.specs-column {
+  position: sticky;
+  top: 100px;
+}
+
+.category-indicator {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: #777;
+  font-weight: 500;
+}
+
+.luxe-title {
+  font-size: 2.2rem;
+  font-weight: 400;
+  letter-spacing: 1px;
+  margin: 0.5rem 0 1rem;
+}
+
+.luxe-price {
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: #333;
+}
+
+.luxe-line {
+  border: 0;
+  border-top: 1px solid #e5e5e5;
+  margin: 2rem 0;
+}
+
+.section-sub {
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.luxe-desc {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #4a4a4a;
+  font-weight: 300;
+}
+
+.availability-status {
+  margin: 2rem 0 1rem;
+}
+
+.status-tag {
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+.in-stock { color: #2e7d32; }
+.out-of-stock { color: #c62828; }
+
+/* زرار الـ ADD TO BAG الفخم */
+.luxe-bag-btn {
+  width: 100%;
+  background-color: #1a1a1a;
+  color: #ffffff;
+  border: none;
+  padding: 1.2rem;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: all 0.3s ease;
+}
+
+.luxe-bag-btn:hover:not(:disabled) {
+  background-color: #333333;
+}
+
+.luxe-bag-btn:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+.brand-commitments {
+  margin-top: 2.5rem;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.brand-commitments p {
+  margin: 0.6rem 0;
+}
+
+.brand-commitments i {
+  margin-right: 8px;
+}
+
+/* قسم الـ Related Products */
+.related-products-section {
+  margin-top: 8rem;
+  border-top: 1px solid #e5e5e5;
+  padding-top: 4rem;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.related-title {
+  font-size: 1.6rem;
+  font-weight: 400;
+  letter-spacing: 2px;
+}
+
+.related-subtitle {
+  font-size: 0.85rem;
+  color: #777;
+  margin-top: 0.5rem;
+  font-weight: 300;
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+/* انيميشن دخول الصفحة */
+.fade-in {
+  animation: fadeIn 0.6s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* الـ Responsiveness للشاشات الصغيرة */
+@media (max-width: 992px) {
+  .product-core-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .hero-image { height: 500px; }
+  .related-grid { grid-template-columns: repeat(2, 1fr); }
+}

@@ -1,0 +1,78 @@
+@if (myproduct) {
+  <main class="home-layout fade-in section-spacer">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-bottom: 80px;">
+        <div class="product-image-gallery">
+          <div class="product-image" style="height: 600px; background: #eee; margin-bottom: 20px; overflow: hidden;">
+            @if (activeImage) {
+              <img [src]="staticURL + activeImage" [alt]="myproduct.name" style="width: 100%; height: 100%; object-fit: cover;">
+            } @else {
+              <img [src]="staticURL + myproduct.images[0]" [alt]="myproduct.name" style="width: 100%; height: 100%; object-fit: cover;">
+            }
+          </div>
+          @if (myproduct.images && myproduct.images.length > 0) {
+            <div style="display: flex; gap: 15px;">
+              @for (img of myproduct.images; track img) {
+                <div (click)="changeActiveImage(img)" [style.border]="img === activeImage ? '1px solid var(--black)' : '1px solid #eee'" style="width: 80px; height: 100px; cursor: pointer; overflow: hidden; background: #f9f9f9;">
+                  <img [src]="staticURL + img" [alt]="myproduct.name" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+              }
+            </div>
+          }
+        </div>
+        <div class="product-meta-details" style="display: flex; flex-direction: column; justify-content: center;">
+          <span class="subtitle" style="text-transform: uppercase; margin-bottom: 10px; display: block;">
+            {{ myproduct.categoryId.title || 'COLLECTION' }}
+          </span>
+          <h1 class="title-serif" style="font-size: 42px; margin-bottom: 15px;">{{ myproduct.name }}</h1>
+          <div class="product-price" style="font-size: 20px; font-weight: 600; color: var(--black); margin-bottom: 40px;">
+            {{ myproduct.price | currency }}
+          </div>
+          <div style="margin-bottom: 40px;">
+            <h5 style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; color: #777;">DESIGNER NOTE</h5>
+            <p style="font-size: 14px; color: #333; line-height: 1.7;">{{ myproduct.description || 'Minimalist silhouette engineered with precision and premium materials.' }}</p>
+          </div>
+          <div style="margin-bottom: 30px;">
+            @if (myproduct.stock && myproduct.stock > 0) {
+              <span style="font-size: 11px; letter-spacing: 1px; color: #27ae60; font-weight: 700; text-transform: uppercase;">
+                <i class="fa-solid fa-check"></i> PIECE AVAILABLE (STOCKS: {{ myproduct.stock }})
+              </span>
+            } @else {
+              <span style="font-size: 11px; letter-spacing: 1px; color: #c0392b; font-weight: 700; text-transform: uppercase;">
+                <i class="fa-solid fa-xmark"></i> OUT OF STOCK
+              </span>
+            }
+          </div>
+          <div style="margin-bottom: 40px;">
+            <button class="btn-luxury" style="border: 1px solid var(--black); background: var(--black); color: var(--white); width: 100%; text-align: center; cursor: pointer; padding: 18px;" [disabled]="isAdding || !myproduct.stock" (click)="addToCart(myproduct._id)">
+              {{ isAdding ? 'ADDING TO BAG...' : 'ADD TO BAG' }}
+            </button>
+          </div>
+          <div style="font-size: 12px; color: #666; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #eee; padding-top: 30px;">
+            <p><i class="fa-solid fa-truck" style="margin-right: 10px;"></i> Complimentary Standard Delivery</p>
+            <p><i class="fa-solid fa-box" style="margin-right: 10px;"></i> Arrives in Signature MODERNLUXE Packaging</p>
+          </div>
+        </div>
+      </div>
+      @if (myproductList && myproductList.length > 0) {
+        <section style="border-top: 1px solid #eee; padding-top: 80px;">
+          <div class="section-header text-center" style="margin-bottom: 40px;">
+            <h2 class="title-serif">Complete The Look</h2>
+            <p class="subtitle">Highly coveted pairings curated by our stylists.</p>
+          </div>
+          <div class="product-grid" style="display: flex; gap: 30px; justify-content: center; flex-wrap: wrap;">
+            @for (prod of myproductList; track prod._id) {
+              <div style="flex: 1; min-width: 250px; max-width: 320px;">
+                <app-product [myProduct]="prod"></app-product>
+              </div>
+            }
+          </div>
+        </section>
+      }
+    </div>
+  </main>
+} @else {
+  <div class="text-center section-spacer">
+    <p class="subtitle">RETRIEVING PIECE DETAILS...</p>
+  </div>
+}

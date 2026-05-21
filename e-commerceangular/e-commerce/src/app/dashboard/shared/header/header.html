@@ -1,0 +1,38 @@
+<header class="admin-header">
+  <div class="header-container">
+    <div class="brand">
+      <h1 class="brand-name">MODERN<span class="highlight">LUXE</span></h1>
+    </div>
+
+    <nav class="admin-nav">
+      <a routerLink="admin" routerLinkActive="active" class="nav-item" title="Home">
+        <i class="fas fa-home"></i> <span>Home</span>
+      </a>
+      <a routerLink="report" routerLinkActive="active" class="nav-item">
+        <i class="fas fa-chart-pie"></i> <span>Reports</span>
+      </a>
+      <a routerLink="ads" routerLinkActive="active" class="nav-item">
+        <i class="fas fa-ad"></i> <span>Ads</span>
+      </a>
+      <a routerLink="productdsh" routerLinkActive="active" class="nav-item">
+        <i class="fas fa-box"></i> <span>Products</span>
+      </a>
+      <a routerLink="order" routerLinkActive="active" class="nav-item">
+        <i class="fas fa-shopping-cart"></i> <span>Orders</span>
+      </a>
+      <a routerLink="users" routerLinkActive="active" class="nav-item">
+        <i class="fas fa-user-friends"></i> <span>Users</span>
+      </a>
+      <a routerLink="testmonial" routerLinkActive="active" class="nav-item" title="Testimonials">
+        <i class="fas fa-comment-alt"></i><span>comments</span>
+      </a>
+    </nav>
+
+    <div class="admin-profile">
+      <span class="admin-name">{{adminName}}</span>
+      <button class="logout-btn" (click)="logout()" title="Sign Out">
+        <i class="fas fa-power-off"></i>
+      </button>
+    </div>
+  </div>
+</header>

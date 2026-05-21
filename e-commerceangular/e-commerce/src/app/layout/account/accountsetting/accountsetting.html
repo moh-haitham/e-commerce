@@ -1,0 +1,69 @@
+<div class="settings-container fade-in">
+  <div class="settings-header">
+    <h2 class="section-title">Account Settings</h2>
+    <p class="section-subtitle">Update your personal information and contact details</p>
+  </div>
+
+  @if (isLoading) {
+    <div style="text-align: center; padding: 20px;">Loading profile...</div>
+  } @else {
+    <form class="luxe-form" [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+      
+      @if (successMessage) {
+        <div class="alert success" style="color: green; margin-bottom: 20px;">{{ successMessage }}</div>
+      }
+      @if (errorMessage) {
+        <div class="alert error" style="color: red; margin-bottom: 20px;">{{ errorMessage }}</div>
+      }
+
+      <div class="form-grid">
+        <div class="input-group">
+          <label for="fullName">Full Name</label>
+          <div class="input-wrapper">
+            <input type="text" id="fullName" formControlName="name" placeholder="Alex Vane">
+            <span class="focus-border"></span>
+          </div>
+          @if (profileForm.get('name')?.invalid && profileForm.get('name')?.touched) {
+            <small class="error-text" style="color: red;">Name is required (min 3 chars).</small>
+          }
+        </div>
+
+        <div class="input-group">
+          <label for="email">Email Address</label>
+          <div class="input-wrapper">
+            <input type="email" id="email" formControlName="email" placeholder="alex@example.com">
+            <span class="focus-border"></span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="phone">Mobile Number</label>
+          <div class="input-wrapper">
+            <input type="tel" id="phone" formControlName="mobile" placeholder="01012345678">
+            <span class="focus-border"></span>
+          </div>
+          @if (profileForm.get('mobile')?.invalid && profileForm.get('mobile')?.touched) {
+            <small class="error-text" style="color: red;">Valid Egyptian mobile required.</small>
+          }
+        </div>
+
+        <div class="input-group">
+          <label for="gender">Gender</label>
+          <div class="input-wrapper">
+            <select id="gender" formControlName="gender" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); background: transparent;">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-save" [disabled]="isSaving || profileForm.invalid">
+          <span class="btn-text">{{ isSaving ? 'SAVING...' : 'SAVE CHANGES' }}</span>
+          <span class="btn-line"></span>
+        </button>
+      </div>
+    </form>
+  }
+</div>

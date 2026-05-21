@@ -1,0 +1,186 @@
+.support-wrapper {
+  max-width: 1200px;
+  margin: 80px auto;
+  padding: 0 40px;
+}
+
+.support-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: flex-start;
+  margin-bottom: 100px;
+}
+
+.luxe-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.luxe-subtitle {
+  color: #666;
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+/* Card Styling */
+.luxe-card {
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  padding: 40px;
+  transition: 0.3s;
+}
+
+.luxe-card:hover {
+  border-color: #000;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+}
+
+/* Input Styling */
+.input-group label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  display: block;
+}
+
+select, textarea {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #ccc;
+  padding: 12px 0;
+  outline: none;
+  font-family: inherit;
+  background: transparent;
+  transition: 0.3s;
+}
+
+select:focus, textarea:focus { border-color: #000; }
+
+.btn-black-luxe {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 18px 40px;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  margin-top: 30px;
+  cursor: pointer;
+  width: 100%;
+}
+
+/* Testimonials Grid */
+.testimonials-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 50px;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.stars-gold {
+  color: #d4af37; /* Gold color */
+  margin-bottom: 20px;
+}
+
+.testimonial-quote {
+  font-family: 'Georgia', serif;
+  font-size: 1.2rem;
+  line-height: 1.8;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.client-info {
+  display: block;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #888;
+}
+
+.luxe-divider {
+  border: none;
+  border-top: 1px solid #eee;
+  margin: 100px 0;
+}
+.review-flex-form {
+  display: flex;
+  gap: 40px;
+  align-items: flex-end;
+  margin-top: 20px;
+}
+
+.comment-box { flex: 2; }
+.rating-box { flex: 1; min-width: 200px; }
+
+/* ستايل النجوم التفاعلية */
+.stars-rating {
+  display: flex;
+  flex-direction: row-reverse; /* عشان الترتيب المنطقي في الـ Hover */
+  justify-content: flex-end;
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.stars-rating input { display: none; }
+
+.stars-rating label {
+  color: #e0e0e0; /* لون رمادي هادي للنجوم غير النشطة */
+  cursor: pointer;
+  transition: color 0.2s ease-in-out;
+  padding: 0 2px;
+}
+
+/* لما تختار نجمة أو تقف عليها */
+.stars-rating label:hover,
+.stars-rating label:hover ~ label,
+.stars-rating input:checked ~ label {
+  color: #d4af37; /* لون ذهبي Luxury */
+}
+
+/* زرار التقديم */
+.btn-submit-review {
+  width: 100%;
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-submit-review:hover {
+  background: #333;
+}
+
+/* العناوين الصغيرة */
+.luxe-title-sm {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.luxe-subtitle-xs {
+  font-size: 0.8rem;
+  color: #888;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 900px) {
+  .support-hero, .testimonials-grid { grid-template-columns: 1fr; }
+}

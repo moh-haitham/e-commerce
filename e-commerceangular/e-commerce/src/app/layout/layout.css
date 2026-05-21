@@ -1,0 +1,17 @@
+
+.container-limit {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+h2.section-title-serif {
+  font-size: 2.5rem !important;
+  letter-spacing: -1px;
+  margin-bottom: 10px;
+}
+
+.section-subtitle-sans {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 40px;
+}

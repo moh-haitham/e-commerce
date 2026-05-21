@@ -1,0 +1,321 @@
+/* testomonial.css - Zara / Fear of God Luxury Brand Aesthetics */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+.testimonials-management-wrapper {
+  padding: 40px;
+  background-color: #faf9f6; /* Warm luxury white */
+  min-height: 100vh;
+  font-family: 'Outfit', sans-serif;
+  color: #111;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  box-sizing: border-box;
+}
+
+.management-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding-bottom: 16px;
+}
+
+.title-info h1 {
+  font-size: 18px;
+  font-weight: 500;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin: 0;
+}
+
+.title-info p {
+  color: #777;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  margin-top: 8px;
+  text-transform: uppercase;
+}
+
+.header-stats {
+  display: flex;
+  gap: 15px;
+}
+
+.mini-stat {
+  background: #ffffff;
+  padding: 10px 20px;
+  border-radius: 0px; /* Sharp corners */
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+}
+
+.mini-stat .label {
+  display: block;
+  font-size: 9px;
+  color: #666;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  margin-bottom: 4px;
+}
+
+.mini-stat .value {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.mini-stat .value.yellow {
+  color: #d97706;
+}
+
+.mini-stat .value.green {
+  color: #10b981;
+}
+
+.filter-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  padding: 12px 24px;
+  border-radius: 0px;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+}
+
+.tab-btn {
+  background: none;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 8px 16px;
+  border-radius: 0px; /* Sharp tab buttons */
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.tab-btn.active {
+  background: #000000;
+  color: #ffffff;
+  border-color: #000000;
+}
+
+.tab-btn:hover:not(.active) {
+  border-color: #000000;
+  color: #000000;
+}
+
+.search-box {
+  position: relative;
+}
+
+.search-box i {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  font-size: 12px;
+}
+
+.search-box input {
+  padding: 10px 16px 10px 38px;
+  border-radius: 0px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #ffffff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px;
+  color: #111;
+  width: 260px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+.search-box input:focus {
+  border-color: #000000;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 30px;
+}
+
+.testimonial-card {
+  background: #ffffff;
+  border-radius: 0px;
+  padding: 30px;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-4px);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.user-profile {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 0%; /* Sharp square */
+  background: #000000;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+.details h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.details p {
+  margin: 4px 0 0 0;
+  font-size: 11px;
+  color: #666;
+}
+
+.rating-stars i {
+  font-size: 11px;
+  color: #e0e0e0;
+  margin-left: 2px;
+}
+
+.rating-stars i.filled {
+  color: #000000; /* Stark black rating stars */
+}
+
+.card-content {
+  margin-bottom: 25px;
+}
+
+.card-content p {
+  font-style: italic;
+  color: #333333;
+  line-height: 1.6;
+  font-size: 13px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  padding-top: 20px;
+}
+
+.action-btn {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: transparent;
+  border-radius: 0px; /* Sharp corners */
+  padding: 10px 16px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.approve-btn {
+  border-color: rgba(16, 185, 129, 0.3);
+  background: rgba(16, 185, 129, 0.03);
+  color: #10b981;
+  flex: 1;
+}
+
+.approve-btn:hover {
+  background: #10b981;
+  color: #ffffff;
+  border-color: #10b981;
+}
+
+.reject-btn {
+  border-color: rgba(225, 29, 72, 0.3);
+  background: rgba(225, 29, 72, 0.03);
+  color: #e11d48;
+  flex: 1;
+}
+
+.reject-btn:hover {
+  background: #e11d48;
+  color: #ffffff;
+  border-color: #e11d48;
+}
+
+.delete-btn {
+  border-color: rgba(0, 0, 0, 0.1);
+  color: #666;
+  width: 38px;
+}
+
+.delete-btn:hover {
+  background: #000000;
+  color: #ffffff;
+  border-color: #000000;
+}
+
+@media (max-width: 992px) {
+  .testimonials-management-wrapper {
+    padding: 20px;
+  }
+  .management-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .filter-navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 15px;
+  }
+  .search-box input {
+    width: 100%;
+  }
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+}

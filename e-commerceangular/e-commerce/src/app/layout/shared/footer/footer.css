@@ -1,0 +1,7 @@
+.luxury-footer { background: #000; color: #fff; padding: 100px 0 40px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 100px; }
+.footer-col-brand h2 { font-family: 'Playfair Display', serif; letter-spacing: 4px; margin-bottom: 20px; }
+.footer-col-brand p { color: #555; line-height: 1.6; font-size: 14px; max-width: 300px; }
+.footer-col h4 { font-size: 10px; color: #333; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px; }
+.footer-col a { display: block; color: #fff; text-decoration: none; font-size: 13px; margin-bottom: 12px; opacity: 0.6; }
+.footer-bottom { border-top: 1px solid #111; margin-top: 80px; padding-top: 30px; text-align: center; font-size: 10px; color: #444; letter-spacing: 1px; }

@@ -1,0 +1,171 @@
+.signup-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff;
+}
+
+.signup-container {
+  display: flex;
+  width: 100%;
+  max-width: 1200px;
+  min-height: 80vh;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+}
+
+.signup-visual {
+  flex: 1;
+  background: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80')
+    center/cover;
+  position: relative;
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .signup-visual {
+    display: block;
+  }
+}
+
+.visual-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  text-align: center;
+  padding: 40px;
+}
+
+.signup-form-section {
+  flex: 1;
+  padding: 60px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.form-header {
+  margin-bottom: 40px;
+}
+.form-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.input-group {
+  margin-bottom: 25px;
+}
+.input-group label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.input-group input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 10px 0;
+  outline: none;
+  transition: 0.3s;
+}
+
+.input-group input:focus {
+  border-color: #000;
+}
+
+/* Gender Radio Styling */
+.gender-selection {
+  display: flex;
+  gap: 30px;
+  margin-top: 10px;
+}
+.radio-container {
+  cursor: pointer;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+.radio-container input {
+  display: none;
+}
+.radio-container .checkmark {
+  padding: 8px 20px;
+  border: 1px solid #e0e0e0;
+  transition: 0.3s;
+}
+.radio-container input:checked + .checkmark {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+
+.consent-group {
+  margin: 30px 0;
+}
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.btn-signup-primary {
+  width: 100%;
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 18px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+.error-wrapper {
+  height: 15px;
+  margin-top: 4px;
+}
+
+.error-msg {
+  color: #e74c3c;
+  font-size: 11px;
+  font-weight: 500;
+  display: block;
+}
+
+input.is-invalid {
+  border-bottom: 1px solid #e74c3c !important;
+}
+.btn-signup-primary:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.login-link {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #888;
+}
+.login-link a {
+  color: #000;
+  font-weight: 700;
+  text-decoration: none;
+}

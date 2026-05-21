@@ -1,0 +1,249 @@
+<div class="product-management-wrapper">
+
+  <div class="top-row">
+    <div class="main-form-section">
+      <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="form-card">
+        <div class="section-header">
+          <h2>
+            <i class="fas fa-edit"></i> 
+            {{ isEditing ? 'Edit Product' : 'Create New Product' }}
+          </h2>
+          <span class="badge" *ngIf="isEditing">EDIT MODE</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="input-field" [class.has-error]="productForm.get('name')?.touched && productForm.get('name')?.invalid">
+            <label>Product Name <span class="required">*</span></label>
+            <input type="text" formControlName="name" placeholder="Enter product name...">
+            <div class="error-msg" *ngIf="productForm.get('name')?.touched && productForm.get('name')?.invalid">
+              Name must be at least 3 characters.
+            </div>
+          </div>
+ <div class="input-field" [class.has-error]="productForm.get('price')?.touched && productForm.get('price')?.invalid">
+            <label>Price ($) <span class="required">*</span></label>
+            <input type="number" step="0.01" formControlName="price" placeholder="0.00">
+            <div class="error-msg" *ngIf="productForm.get('price')?.touched && productForm.get('price')?.invalid">
+              Valid positive price is required.
+            </div>
+          </div>
+          <div class="input-field" [class.has-error]="productForm.get('category')?.touched && productForm.get('category')?.invalid">
+            <label>Category <span class="required">*</span></label>
+            <select formControlName="category">
+              <option value="" disabled selected>Choose Category</option>
+              <option *ngFor="let cat of categories" [value]="cat._id">{{ cat.title }}</option>
+            </select>
+            <div class="error-msg" *ngIf="productForm.get('category')?.touched && productForm.get('category')?.invalid">
+              Category selection is required.
+            </div>
+          </div>
+          <div class="input-field" [class.has-error]="productForm.get('subcategory')?.touched && productForm.get('subcategory')?.invalid">
+            <label>Sub-Category <span class="required">*</span></label>
+            <select formControlName="subcategory">
+              <option value="" disabled selected>Choose Sub-Category</option>
+              <option *ngFor="let sub of filteredSubCategories" [value]="sub._id">{{ sub.title }}</option>
+            </select>
+            <div class="error-msg" *ngIf="productForm.get('subcategory')?.touched && productForm.get('subcategory')?.invalid">
+              Subcategory selection is required.
+            </div>
+          </div>
+          <div class="input-field" [class.has-error]="productForm.get('stock')?.touched && productForm.get('stock')?.invalid">
+            <label>Stock Quantity <span class="required">*</span></label>
+            <input type="number" formControlName="stock" placeholder="e.g. 100">
+            <div class="error-msg" *ngIf="productForm.get('stock')?.touched && productForm.get('stock')?.invalid">
+              Stock quantity is required (minimum 0).
+            </div>
+          </div>
+          <div class="input-field full-width" [class.has-error]="productForm.get('description')?.touched && productForm.get('description')?.invalid">
+            <label>Description <span class="required">*</span></label>
+            <textarea rows="3" formControlName="description" placeholder="Luxury product description..."></textarea>
+            <div class="error-msg" *ngIf="productForm.get('description')?.touched && productForm.get('description')?.invalid">
+              Description must be at least 10 characters.
+            </div>
+          </div>
+          <div class="image-upload-section full-width">
+            <label>Product Gallery (Max 5 Images) <span class="required">*</span></label>
+            <div class="upload-wrapper">
+              <label class="upload-trigger">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span>Upload Photos</span>
+                <input type="file" multiple accept="image/*" (change)="onFileChange($event)" hidden>
+              </label>
+              <div class="preview-slots">
+                <div class="slot" *ngFor="let preview of imagePreviews; let i = index" [style.background-image]="'url(' + preview + ')'">
+                  <button type="button" class="remove-photo" (click)="removeSelectedPhoto(i)">
+                    <i class="fas fa-times"></i>
+                  </button>
+                </div>
+                <div class="slot empty-slot" *ngFor="let i of [].constructor(5 - imagePreviews.length)">
+                  <i class="fas fa-plus"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <button type="button" class="btn-discard" (click)="discardForm()">Discard</button>
+          <button type="submit" class="btn-save">
+            {{ isEditing ? 'Save Product Changes' : 'Save New Product' }}
+          </button>
+        </div>
+      </form>
+    </div>
+    <div class="side-management-section">
+      <div class="manage-card">
+        <div class="section-header">
+          <h3>Categories</h3>
+        </div>
+        <div class="quick-add-group">
+          <input type="text" [formControl]="newCategoryName" placeholder="Add Category...">
+          <button type="button" class="add-btn" (click)="addCategory()">
+            <i class="fas fa-plus"></i> Apply
+          </button>
+        </div>
+        <div class="mini-list">
+          <div class="item-row" *ngFor="let cat of categories">
+            <span>{{ cat.title }}</span>
+            <button type="button" class="del-btn" (click)="deleteCategory(cat._id)">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+        <div class="section-header mt-20">
+          <h3>Sub-Categories</h3>
+        </div>
+        <div class="quick-add-group vertical">
+          <select [formControl]="newSubCategoryParent">
+            <option value="" disabled selected>Select Parent Category</option>
+            <option *ngFor="let cat of categories" [value]="cat._id">{{ cat.title }}</option>
+          </select>
+          <div class="flex-row">
+            <input type="text" [formControl]="newSubCategoryName" placeholder="Add Sub...">
+            <button type="button" class="add-btn" (click)="addSubCategory()">
+              <i class="fas fa-plus"></i> Apply
+            </button>
+          </div>
+        </div>
+        <div class="mini-list">
+          <div class="item-row" *ngFor="let sub of subCategories">
+            <span>{{ sub.title }}</span>
+            <button type="button" class="del-btn" (click)="deleteSubCategory(sub._id)">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="quick-control-section">
+    <div class="form-card">
+      <div class="section-header">
+        <h2><i class="fas fa-search-dollar"></i> Quick Product Manager</h2>
+      </div>
+      <div class="control-grid">
+        <div class="search-box">
+          <label>Find by ID or Name</label>
+          <div class="id-input-wrapper">
+            <input type="text" [formControl]="searchProductId" placeholder="e.g. ID, Slug, Name">
+            <button type="button" class="fetch-btn" (click)="checkQuickProduct()">Check</button>
+          </div>
+        </div>
+
+        <ng-container *ngIf="selectedQuickProduct">
+          <div class="stat-item">
+            <label>Product Name</label>
+            <div class="stat-val text-truncate" style="max-width: 180px;">{{ selectedQuickProduct.name }}</div>
+          </div>
+          <div class="stat-item">
+            <label>Current Price</label>
+            <div class="stat-val">${{ selectedQuickProduct.price | number:'1.2-2' }}</div>
+          </div>
+          <div class="stat-item">
+            <label>In Stock</label>
+            <div class="stat-val">{{ selectedQuickProduct.stock }} Units</div>
+          </div>
+          <div class="stat-item">
+            <label>Status</label>
+            <div 
+              class="status-toggle" 
+              [class.active]="selectedQuickProduct.isActive !== false"
+            >
+              {{ selectedQuickProduct.isActive !== false ? 'Active' : 'Inactive' }}
+            </div>
+          </div>
+          <div class="quick-actions">
+            <button type="button" class="action-btn-outline warn" (click)="editProduct(selectedQuickProduct)">
+              Edit
+            </button>
+            <button type="button" class="action-btn-outline danger" (click)="deleteProduct(selectedQuickProduct._id)">
+              Delete
+            </button>
+          </div>
+        </ng-container>
+
+        <div class="no-selection" *ngIf="!selectedQuickProduct">
+          <p><i class="fas fa-info-circle"></i> Search above to retrieve and quickly edit status/details.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="products-list-table-section mt-20">
+    <div class="form-card">
+      <div class="section-header">
+        <h2><i class="fas fa-list"></i> Catalog Registry</h2>
+      </div>
+      <div class="table-container">
+        <table class="elegant-table">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let prod of products">
+              <td>
+                <div 
+                  class="table-prod-img" 
+                  [style.background-image]="'url(' + (prod.images?.[0]?.startsWith('http') ? prod.images[0] : 'http://localhost:3000/api/v1/product' + prod.images?.[0]) + ')'"
+                ></div>
+              </td>
+              <td class="prod-name-cell">
+                <span class="prod-title">{{ prod.name }}</span>
+                <span class="prod-id">#{{ prod._id }}</span>
+              </td>
+              <td>{{ prod.categoryId?.title || 'Unassigned' }}</td>
+              <td class="prod-price">${{ prod.price | number:'1.2-2' }}</td>
+              <td>
+                <span class="stock-badge" [class.low-stock]="prod.stock < 10">
+                  {{ prod.stock }} units
+                </span>
+              </td>
+              <td>
+                <div class="table-actions">
+                  <button type="button" class="table-btn edit" (click)="editProduct(prod)" title="Edit">
+                    <i class="fas fa-pencil-alt"></i>
+                  </button>
+                  <button type="button" class="table-btn delete" (click)="deleteProduct(prod._id)" title="Delete">
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr *ngIf="products.length === 0">
+              <td colspan="6" class="empty-state">
+                <i class="fas fa-box-open"></i>
+                <p>No products found in the catalog registry.</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>

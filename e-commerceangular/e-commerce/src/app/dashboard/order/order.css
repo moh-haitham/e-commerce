@@ -1,0 +1,220 @@
+/* order.css - Zara / Fear of God Luxury Brand Aesthetics */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+.orders-container {
+  padding: 40px;
+  background-color: #faf9f6; /* Warm luxury white */
+  min-height: 100vh;
+  font-family: 'Outfit', sans-serif;
+  color: #111;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  box-sizing: border-box;
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding-bottom: 16px;
+}
+
+.table-header h2 {
+  font-size: 18px;
+  font-weight: 500;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin: 0;
+}
+
+.more-btn {
+  background: none;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  width: 38px;
+  height: 38px;
+  border-radius: 0px; /* Sharp clean edges */
+  color: #111;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.more-btn:hover {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+
+.modern-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+}
+
+.modern-table th {
+  padding: 18px 20px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  border-bottom: 2px solid #000000;
+  text-align: left;
+}
+
+.modern-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  font-size: 13px;
+  color: #333;
+  vertical-align: middle;
+  transition: background-color 0.2s ease;
+}
+
+.modern-table tr:hover td {
+  background-color: #fafafa;
+}
+
+.id-cell {
+  color: #111;
+  font-weight: 500;
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+.user-cell {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.avatar-circle {
+  width: 38px;
+  height: 38px;
+  background: #000000;
+  color: #ffffff;
+  border-radius: 0%; /* Sharp luxury square */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+/* Make initials monochrome to keep brand consistency */
+.ay, .af, .ss {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+.user-name {
+  font-weight: 500;
+  color: #000000;
+  font-size: 14px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: transparent;
+  color: #111;
+}
+
+.status-badge.paid {
+  border-color: rgba(16, 185, 129, 0.2);
+  background: rgba(16, 185, 129, 0.05);
+  color: #10b981;
+}
+
+.status-badge.pending {
+  border-color: rgba(251, 191, 36, 0.3);
+  background: rgba(251, 191, 36, 0.03);
+  color: #d97706;
+}
+
+.status-badge.shipped {
+  border-color: rgba(59, 130, 246, 0.2);
+  background: rgba(59, 130, 246, 0.05);
+  color: #3b82f6;
+}
+
+.amount-cell {
+  font-size: 14px;
+  font-weight: 600;
+  color: #000000;
+  text-align: right;
+  letter-spacing: 0.5px;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.date-cell {
+  color: #666;
+  font-size: 13px;
+}
+
+@media (max-width: 992px) {
+  .orders-container {
+    padding: 20px;
+  }
+
+  .modern-table th,
+  .modern-table td {
+    padding: 12px 14px;
+  }
+}
+
+/* Custom Status Select Dropdown */
+.status-select {
+  padding: 8px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 0px;
+  background: #ffffff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+  min-width: 120px;
+}
+
+.status-select:focus {
+  border-color: #000;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 0 !important;
+  color: #888;
+}
+
+.empty-state i {
+  font-size: 32px;
+  color: #ccc;
+  margin-bottom: 12px;
+}
+
+.empty-state p {
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}

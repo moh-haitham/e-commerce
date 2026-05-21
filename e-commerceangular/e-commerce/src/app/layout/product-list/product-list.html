@@ -1,0 +1,76 @@
+<main class="shop-layout">
+  <header class="shop-header">
+    <h1 class="shop-title">THE COLLECTION</h1>
+    <p class="shop-subtitle">Pure lines, exceptional materials.</p>
+  </header>
+
+  <div class="shop-container">
+    <aside class="shop-sidebar fade-in">
+      <div class="filter-group">
+        <h3>Sort By</h3>
+        <select class="luxe-select" (change)="onSortChange($event)">
+          <option value="newest">Newest Arrivals</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name-asc">Name: A to Z</option>
+          <option value="name-desc">Name: Z to A</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <h3>Categories</h3>
+        <ul class="filter-list">
+          <li (click)="onCategoryFilter('')" class="filter-item">All Categories</li>
+          @for (cat of categories; track cat._id) {
+            <li (click)="onCategoryFilter(cat._id)" class="filter-item">{{ cat.title }}</li>
+          }
+        </ul>
+      </div>
+
+      <div class="filter-group">
+        <h3>Collections</h3>
+        <ul class="filter-list">
+          <li (click)="onSubcategoryFilter('')" class="filter-item">All Collections</li>
+          @for (sub of subcategories; track sub._id) {
+            <li (click)="onSubcategoryFilter(sub._id)" class="filter-item">{{ sub.title }}</li>
+          }
+        </ul>
+      </div>
+
+      <div class="filter-group">
+        <h3>Price Range</h3>
+        <div class="price-inputs">
+          <input #minPrice type="number" placeholder="Min" class="price-input">
+          <span>-</span>
+          <input #maxPrice type="number" placeholder="Max" class="price-input">
+          <button (click)="onPriceFilter(minPrice.value ? +minPrice.value : null, maxPrice.value ? +maxPrice.value : null)" class="btn-apply-price">Apply</button>
+        </div>
+      </div>
+
+      <button (click)="clearFilters()" class="btn-clear-filters">Clear All Filters</button>
+    </aside>
+
+    <section class="shop-products">
+      @if (isLoading) {
+        <div class="loading-state" style="text-align: center; padding: 50px; font-style: italic; color: #888;">
+          Loading Luxury Collection...
+        </div>
+      }
+
+      @if (!isLoading && productsList.length > 0) {
+        <div class="products-shop-grid">
+          @for (product of productsList; track product._id) {
+            <app-product [myProduct]="product"></app-product>
+          }
+        </div>
+      }
+
+      @if (!isLoading && productsList.length === 0) {
+        <div class="empty-state" style="text-align: center; padding: 100px;">
+          <p>No products match your filters.</p>
+          <button (click)="clearFilters()" class="btn-luxe btn-outline" style="margin-top: 20px;">Clear Filters</button>
+        </div>
+      }
+    </section>
+  </div>
+</main>

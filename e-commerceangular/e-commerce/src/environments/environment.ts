@@ -1,0 +1,5 @@
+export const environment = {
+  apiURL: 'http://localhost:3000/api/v1',
+  staticFilesURL: 'http://mydomain.com/api/v1/product',
+  production: false,
+};

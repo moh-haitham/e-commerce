@@ -1,0 +1,91 @@
+<div class="signup-wrapper fade-in">
+  <div class="signup-container">
+    <div class="signup-visual">
+      <div class="visual-overlay">
+        <h1 class="brand-logo-large">MODERNLUXE</h1>
+        <p>Join our exclusive community of curated style.</p>
+      </div>
+    </div>
+
+    <div class="signup-form-section">
+      <div class="form-header">
+        <h2>CREATE ACCOUNT</h2>
+        <p>Enter your details to experience bespoke luxury.</p>
+      </div>
+
+      <form class="luxe-form" [formGroup]="signUp" (ngSubmit)="onSubmit()">
+        <div class="input-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="ALEX VANE" formControlName="name"
+                 [class.is-invalid]="signUp.get('name')?.touched && signUp.get('name')?.invalid">
+
+          <div class="error-wrapper" *ngIf="signUp.get('name')?.touched && signUp.get('name')?.invalid">
+            <small class="error-msg" *ngIf="signUp.get('name')?.errors?.['required']">Name is required</small>
+            <small class="error-msg" *ngIf="signUp.get('name')?.errors?.['minlength']">Minimum 3 characters required</small>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <!-- Email Address -->
+          <div class="input-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="alex@example.com" formControlName="email"
+                   [class.is-invalid]="signUp.get('email')?.touched && signUp.get('email')?.invalid">
+
+            <div class="error-wrapper" *ngIf="signUp.get('email')?.touched && signUp.get('email')?.invalid">
+              <small class="error-msg" *ngIf="signUp.get('email')?.errors?.['required']">Email is required</small>
+              <small class="error-msg" *ngIf="signUp.get('email')?.errors?.['email']">Invalid email format</small>
+            </div>
+          </div>
+
+          <!-- Mobile Number -->
+          <div class="input-group">
+            <label>Mobile Number</label>
+            <input type="tel" placeholder="+1 000 000 000" formControlName="mobile"
+                   [class.is-invalid]="signUp.get('mobile')?.touched && signUp.get('mobile')?.invalid">
+
+            <div class="error-wrapper" *ngIf="signUp.get('mobile')?.touched && signUp.get('mobile')?.invalid">
+              <small class="error-msg">Mobile number is required</small>
+            </div>
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" placeholder="••••••••" formControlName="password"
+                 [class.is-invalid]="signUp.get('password')?.touched && signUp.get('password')?.invalid">
+
+          <div class="error-wrapper" *ngIf="signUp.get('password')?.touched && signUp.get('password')?.invalid">
+            <small class="error-msg" *ngIf="signUp.get('password')?.errors?.['required']">Password is required</small>
+            <small class="error-msg" *ngIf="signUp.get('password')?.errors?.['minlength']">At least 6 characters</small>
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Gender</label>
+          <div class="gender-selection">
+            <label class="radio-container">
+              <input type="radio" name="gender" value="male" formControlName="gender">
+              <span class="checkmark">MALE</span>
+            </label>
+            <label class="radio-container">
+              <input type="radio" name="gender" value="female" formControlName="gender">
+              <span class="checkmark">FEMALE</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="consent-group">
+          <label class="checkbox-container">
+            <input type="checkbox">
+            <span class="custom-checkbox"></span>
+            <span class="consent-text">I wish to receive news and exclusive offers.</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-signup-primary">CREATE ACCOUNT</button>
+
+        <p class="login-link">Already have an account? <a routerLink="/login" routerLinkActive="active">Log In</a></p>
+        <p class="error-msg" *ngIf="errorMessage">{{ errorMessage }}</p>
+      </form>
+    </div>
+  </div>
+</div>

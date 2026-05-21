@@ -1,0 +1,49 @@
+<div class="history-container fade-in">
+  <h2 class="section-title">Order History</h2>
+
+  @if (isLoading) {
+    <div style="text-align: center; padding: 40px; font-style: italic; color: #888;">
+      Loading past orders...
+    </div>
+  }
+
+  @if (!isLoading && orders.length > 0) {
+    <div class="table-wrapper">
+      <table class="luxe-table">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Total</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (order of orders; track order._id) {
+            <tr>
+              <td>#{{ order._id.substring(order._id.length - 6).toUpperCase() }}</td>
+              <td>{{ order.createdAt | date:'mediumDate' }}</td>
+              <td style="text-transform: capitalize;">
+                <span [ngClass]="{'status-pending': order.status === 'pending', 'status-cancelled': order.status === 'cancelled', 'status-delivered': order.status === 'delivered'}">
+                  {{ order.status }}
+                </span>
+              </td>
+              <td>{{ order.totalprice | currency }}</td>
+              <td>
+                <span class="view-link" style="color: var(--gold-accent); font-size: 0.9rem;">View Details</span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  @if (!isLoading && orders.length === 0) {
+    <div class="empty-state" style="text-align: center; padding: 40px;">
+      <p>You haven't placed any orders yet.</p>
+      <button routerLink="/productlist" class="btn-luxe btn-outline" style="margin-top: 20px;">START SHOPPING</button>
+    </div>
+  }
+</div>

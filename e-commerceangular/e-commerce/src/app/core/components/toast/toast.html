@@ -1,0 +1,21 @@
+<div class="toast-container">
+  <div 
+    *ngFor="let toast of toasts$ | async" 
+    [class]="'toast-item toast-' + toast.type"
+  >
+    <div class="toast-content">
+      <span class="toast-icon">
+        <ng-container [ngSwitch]="toast.type">
+          <i *ngSwitchCase="'success'" class="fas fa-check-circle"></i>
+          <i *ngSwitchCase="'error'" class="fas fa-exclamation-circle"></i>
+          <i *ngSwitchCase="'warning'" class="fas fa-exclamation-triangle"></i>
+          <i *ngSwitchCase="'info'" class="fas fa-info-circle"></i>
+        </ng-container>
+      </span>
+      <span class="toast-message">{{ toast.message }}</span>
+    </div>
+    <button class="toast-close" (click)="remove(toast.id)">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+</div>

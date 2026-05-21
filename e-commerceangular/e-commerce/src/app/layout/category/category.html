@@ -1,0 +1,25 @@
+<section class="category-hub-container">
+  <div class="page-header">
+    <h1 class="page-main-title">Collections</h1>
+    <p class="page-subtitle">Purveyors of luxury and artisanal craftsmanship</p>
+  </div>
+
+  <div class="category-banner-grid">
+    @for (cat of categories; track cat._id) {
+      <div class="category-banner-card">
+        <div class="banner-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=600" [alt]="cat.title">
+        </div>
+        <div class="banner-info-overlay">
+          <span class="banner-tag">EXPLORE</span>
+          <h2 class="banner-title">{{ cat.title | uppercase }}</h2>
+          <a [routerLink]="['/productlist']" [queryParams]="{ category: cat._id }" class="banner-link">
+            SHOP NOW
+          </a>
+        </div>
+      </div>
+    } @empty {
+      <p>Loading our exclusive collections...</p>
+    }
+  </div>
+</section>

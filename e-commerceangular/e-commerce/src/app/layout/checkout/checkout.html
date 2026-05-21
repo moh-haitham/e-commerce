@@ -1,0 +1,56 @@
+<div class="checkout-wrapper fade-in">
+  <div class="checkout-container">
+    <header class="checkout-header">
+      <h1 class="brand-logo">MODERNLUXE</h1>
+      <h2>COMPLETE YOUR ORDER</h2>
+      <p>Please provide your shipping details for delivery.</p>
+    </header>
+
+    <form [formGroup]="checkoutForm" (ngSubmit)="onSubmit()" class="luxe-form">
+
+      <div class="input-group">
+        <label>Shipping Address</label>
+        <textarea
+          formControlName="address"
+          placeholder="Street name, Building number, Floor, Apartment..."
+          [class.is-invalid]="checkoutForm.get('address')?.touched && checkoutForm.get('address')?.invalid">
+        </textarea>
+
+        <div class="error-container" *ngIf="checkoutForm.get('address')?.touched && checkoutForm.get('address')?.invalid">
+          <small class="error-msg" *ngIf="checkoutForm.get('address')?.errors?.['required']">Address is required.</small>
+          <small class="error-msg" *ngIf="checkoutForm.get('address')?.errors?.['minlength']">Please provide a more detailed address (min 10 characters).</small>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Mobile Number</label>
+        <input
+          type="tel"
+          formControlName="phoneNumber"
+          placeholder="01xxxxxxxxx"
+          [class.is-invalid]="checkoutForm.get('phoneNumber')?.touched && checkoutForm.get('phoneNumber')?.invalid">
+
+        <div class="error-container" *ngIf="checkoutForm.get('phoneNumber')?.touched && checkoutForm.get('phoneNumber')?.invalid">
+          <small class="error-msg" *ngIf="checkoutForm.get('phoneNumber')?.errors?.['required']">Phone number is required.</small>
+          <small class="error-msg" *ngIf="checkoutForm.get('phoneNumber')?.errors?.['pattern']">Please enter a valid Egyptian phone number.</small>
+        </div>
+      </div>
+
+      <div class="order-info-box">
+        <p><i class="fa-solid fa-truck-fast"></i> Method: Cash on Delivery</p>
+        <p><i class="fa-solid fa-shield-check"></i> Secure Checkout</p>
+      </div>
+
+      <button type="submit" class="btn-checkout-primary" [disabled]="isLoading">
+        <span *ngIf="!isLoading">PLACE ORDER</span>
+        <span *ngIf="isLoading">PROCESSING...</span>
+      </button>
+
+      <div class="server-error" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <p class="back-link"><a routerLink="/cart">Return to Bag</a></p>
+    </form>
+  </div>
+</div>

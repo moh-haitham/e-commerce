@@ -1,0 +1,41 @@
+.orders-wrapper {
+  background: var(--bg-white);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.luxe-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.luxe-table th {
+  background: #fafafa;
+  padding: 20px;
+  font-family: var(--font-serif);
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.luxe-table td {
+  padding: 25px 20px;
+  border-bottom: 1px solid #f9f9f9;
+  font-size: 14px;
+}
+
+.status-pill {
+  padding: 5px 12px;
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 3px;
+  text-transform: uppercase;
+}
+
+.status-pill.delivered {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+.status-pill.processing {
+  background: #fff3e0;
+  color: #ef6c00;
+}
